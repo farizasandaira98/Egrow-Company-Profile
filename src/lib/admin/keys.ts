@@ -1,0 +1,16 @@
+export const adminStorageKeys = {
+  services: "ergrow_admin_services",
+  projects: "ergrow_admin_projects",
+  posts: "ergrow_admin_posts",
+  postsAutosave: "ergrow_admin_posts_autosave",
+  pages: "ergrow_admin_page_content",
+  users: "ergrow_admin_users",
+  organizations: "ergrow_admin_organizations",
+  savedViews: "ergrow_admin_saved_views",
+  homeBuilder: "ergrow_admin_home_builder",
+  aboutBuilder: "ergrow_admin_about_builder",
+  leads: "ergrow_admin_leads",
+  seo: "ergrow_admin_seo_settings",
+  media: "ergrow_admin_media",
+  audit: "ergrow_admin_audit_log",
+} as const;
