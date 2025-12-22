@@ -1,0 +1,2 @@
+<livewire:admin.projects-page />
+

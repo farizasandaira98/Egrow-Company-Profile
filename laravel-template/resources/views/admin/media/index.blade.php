@@ -1,0 +1,2 @@
+<livewire:admin.media-page />
+

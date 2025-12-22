@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .reveal {
+    @apply opacity-0 translate-y-2 transition-all duration-500 ease-out-premium;
+  }
+
+  .reveal.is-visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .card-premium {
+    @apply rounded-3xl border border-slate-200 bg-white/70 p-6 shadow-sm backdrop-blur transition-[transform,box-shadow,border-color] duration-300 ease-out-premium hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-glow dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-slate-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 backdrop-blur dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-300 ease-out-premium hover:opacity-95 dark:bg-white dark:text-slate-900;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm transition duration-300 ease-out-premium hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800;
+  }
+}
