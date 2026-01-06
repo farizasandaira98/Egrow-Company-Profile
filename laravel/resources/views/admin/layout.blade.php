@@ -94,6 +94,45 @@
               >
                 Toggle Theme
               </button>
+              
+              <div class="relative" x-data="{ open: false }">
+                <button 
+                  @click="open = !open"
+                  @click.away="open = false"
+                  type="button"
+                  class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
+                >
+                  <span>{{ auth()->user()->name ?? 'User' }}</span>
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                
+                <div 
+                  x-show="open"
+                  x-transition
+                  class="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <div class="p-2">
+                    <div class="px-3 py-2 text-xs text-slate-500 dark:text-slate-400">
+                      {{ auth()->user()->email }}
+                    </div>
+                    <hr class="my-2 border-slate-200 dark:border-slate-800">
+                    <form method="POST" action="{{ route('logout') }}">
+                      @csrf
+                      <button 
+                        type="submit"
+                        class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                      >
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        Logout
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </header>
