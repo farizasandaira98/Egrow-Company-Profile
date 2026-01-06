@@ -57,9 +57,9 @@
         <button class="text-slate-500 hover:text-slate-700" wire:click="toggleSort('status')">Status</button>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800" wire:click="bulkDraft" @disabled="empty($selected)">Bulk Draft</button>
-        <button type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800" wire:click="bulkPublish" @disabled="empty($selected)">Bulk Publish</button>
-        <button type="button" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600 shadow-sm transition hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200" wire:click="bulkDelete" @disabled="empty($selected)">Bulk Delete</button>
+        <button type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800" wire:click="bulkDraft">Bulk Draft</button>
+        <button type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800" wire:click="bulkPublish">Bulk Publish</button>
+        <button type="button" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600 shadow-sm transition hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200" wire:click="bulkDelete">Bulk Delete</button>
       </div>
     </div>
 
@@ -90,7 +90,7 @@
   @if($showForm)
     <div class="rounded-3xl border border-slate-200 bg-white/70 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
       <div class="flex items-center justify-between">
-        <p class="text-sm font-semibold">{{ $editing->exists ? 'Edit Artikel' : 'Tambah Artikel' }}</p>
+        <p class="text-sm font-semibold">{{ $editingId ? 'Edit Artikel' : 'Tambah Artikel' }}</p>
         <div class="flex items-center gap-3 text-xs text-slate-500">
           @if($lastAutosave)
             <span>Autosave: {{ $lastAutosave }}</span>
@@ -103,66 +103,66 @@
       <div class="mt-4 grid gap-4 md:grid-cols-2">
         <div class="space-y-2">
           <label class="text-xs font-semibold">Judul</label>
-          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.title">
-          @error('editing.title')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="title">
+          @error('title')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Slug</label>
-          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.slug">
-          @error('editing.slug')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="slug">
+          @error('slug')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Kategori</label>
-          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.category">
-          @error('editing.category')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="postCategory">
+          @error('postCategory')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Tanggal Publish</label>
-          <input type="date" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.publish_date">
-          @error('editing.publish_date')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <input type="date" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="publish_date">
+          @error('publish_date')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Status</label>
-          <select class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.status">
+          <select class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="postStatus">
             <option value="draft">Draft</option>
             <option value="scheduled">Scheduled</option>
             <option value="published">Published</option>
           </select>
-          @error('editing.status')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          @error('postStatus')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Scheduled For (opsional)</label>
-          <input type="datetime-local" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.scheduled_for">
-          @error('editing.scheduled_for')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <input type="datetime-local" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="scheduled_for">
+          @error('scheduled_for')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Thumbnail URL</label>
-          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.thumbnail_url">
-          @error('editing.thumbnail_url')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="thumbnail_url">
+          @error('thumbnail_url')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Author</label>
-          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.author">
-          @error('editing.author')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="author">
+          @error('author')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="md:col-span-2 space-y-2">
           <label class="text-xs font-semibold">Excerpt</label>
-          <textarea class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" rows="3" wire:model.defer="editing.excerpt"></textarea>
-          @error('editing.excerpt')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <textarea class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" rows="3" wire:model.defer="excerpt"></textarea>
+          @error('excerpt')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="md:col-span-2 space-y-2">
           <label class="text-xs font-semibold">Konten</label>
-          <textarea class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" rows="6" wire:model.defer="editing.content"></textarea>
-          @error('editing.content')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
+          <textarea class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" rows="6" wire:model.defer="content"></textarea>
+          @error('content')<p class="text-xs text-rose-500">{{ $message }}</p>@enderror
         </div>
 
         <div class="space-y-2">
@@ -172,17 +172,17 @@
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Meta Title</label>
-          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.meta_title">
+          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="meta_title">
         </div>
 
         <div class="md:col-span-2 space-y-2">
           <label class="text-xs font-semibold">Meta Description</label>
-          <textarea class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" rows="3" wire:model.defer="editing.meta_description"></textarea>
+          <textarea class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" rows="3" wire:model.defer="meta_description"></textarea>
         </div>
 
         <div class="space-y-2">
           <label class="text-xs font-semibold">Canonical URL</label>
-          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="editing.canonical_url">
+          <input type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" wire:model.defer="canonical_url">
         </div>
       </div>
 

@@ -87,10 +87,10 @@
 
       <div class="mt-12 reveal" data-reveal>
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-200 bg-white/60 px-6 py-4 backdrop-blur dark:border-slate-800 dark:bg-slate-950/50">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Dipercaya oleh tim operasional & engineering</p>
-          <div class="flex flex-wrap items-center gap-3">
-            @foreach (['Facility Ops', 'Manufacturing', 'Warehouse', 'Commercial'] as $tag)
-              <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">{{ $tag }}</span>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Dipercaya oleh</p>
+          <div class="flex flex-wrap items-center gap-4">
+            @foreach ($clients->take(6) as $client)
+              <span class="text-xs font-medium text-slate-600 dark:text-slate-300">{{ $client->name }}</span>
             @endforeach
           </div>
         </div>
@@ -120,54 +120,17 @@
 
       <div class="lg:col-span-8">
         <div class="grid gap-4 md:grid-cols-2">
-          @php
-            $services = [
-              [
-                'icon' => '⚡',
-                'title' => 'MEP (Mechanical, Electrical, Plumbing)',
-                'desc' => 'Design review, commissioning, troubleshooting panel, dan optimasi sistem utilitas.',
-                'items' => ['Single line diagram & load check', 'Commissioning & test report', 'As-built & dokumentasi'],
-              ],
-              [
-                'icon' => '🛠️',
-                'title' => 'Reparasi & Maintenance',
-                'desc' => 'Preventive & corrective maintenance dengan SLA, checklist, dan laporan yang rapi.',
-                'items' => ['Preventive schedule', 'Root cause analysis', 'SLA & evidence work'],
-              ],
-              [
-                'icon' => '📡',
-                'title' => 'Internet of Things (IoT)',
-                'desc' => 'Monitoring energi & kondisi aset, notifikasi, dan dashboard untuk smart building.',
-                'items' => ['Energy metering', 'Condition monitoring', 'Dashboard & alert'],
-              ],
-              [
-                'icon' => '📐',
-                'title' => 'Desain & Engineering',
-                'desc' => 'Perencanaan teknis yang jelas: scope, BOQ, dan gambar kerja yang siap tender.',
-                'items' => ['Engineering drawing', 'BOQ & scope matrix', 'Value engineering'],
-              ],
-            ];
-          @endphp
-
-          @foreach ($services as $idx => $s)
+          @foreach ($featuredServices->take(4) as $idx => $service)
             <div class="card-premium reveal {{ $idx === 1 ? 'md:translate-y-6' : '' }}" data-reveal>
               <div class="flex items-start gap-4">
-                <div class="grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-slate-50 text-xl dark:border-slate-800 dark:bg-slate-900">
-                  <span aria-hidden="true">{{ $s['icon'] }}</span>
-                </div>
+                <!-- <div class="grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-slate-50 text-xl dark:border-slate-800 dark:bg-slate-900">
+                  <span aria-hidden="true">{{ $service->icon ?? '⚡' }}</span>
+                </div> -->
                 <div class="min-w-0">
-                  <p class="text-sm font-semibold leading-6">{{ $s['title'] }}</p>
-                  <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">{{ $s['desc'] }}</p>
+                  <p class="text-sm font-semibold leading-6">{{ $service->title }}</p>
+                  <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">{{ $service->summary }}</p>
                 </div>
               </div>
-              <ul class="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                @foreach ($s['items'] as $it)
-                  <li class="flex gap-2">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-                    <span>{{ $it }}</span>
-                  </li>
-                @endforeach
-              </ul>
               <div class="mt-6">
                 <a href="{{ route('contact') }}" class="text-sm font-semibold text-slate-900 underline decoration-slate-200 underline-offset-4 transition hover:decoration-slate-400 dark:text-white dark:decoration-slate-700">
                   Diskusikan kebutuhan →
@@ -241,7 +204,7 @@
           Contoh proyek yang relevan untuk kebutuhan operasional.
         </h2>
         <p class="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-400 reveal" data-reveal>
-          Grid ini akan diisi dari tabel <span class="font-mono">projects</span>. Untuk saat ini, tampilkan contoh agar layout dan tone-nya sama seperti versi sebelumnya.
+          Proyek dari berbagai kategori yang sudah kami kerjakan untuk klien B2B.
         </p>
       </div>
       <div class="reveal" data-reveal>
@@ -250,25 +213,18 @@
     </div>
 
     <div class="mt-8 grid gap-4 md:grid-cols-3">
-      @foreach ([
-        ['cat' => 'MEP', 'title' => 'Revitalisasi Panel & Jalur Distribusi', 'meta' => 'Cikarang • 2025'],
-        ['cat' => 'Maintenance', 'title' => 'Preventive Maintenance Plumbing Gudang', 'meta' => 'Bekasi • 2025'],
-        ['cat' => 'IoT', 'title' => 'Monitoring Energi IoT Perkantoran', 'meta' => 'Jakarta • 2024'],
-        ['cat' => 'Engineering', 'title' => 'Value Engineering Sistem Utilitas', 'meta' => 'Tangerang • 2024'],
-        ['cat' => 'MEP', 'title' => 'Commissioning & Test Report Chiller', 'meta' => 'Karawang • 2024'],
-        ['cat' => 'IoT', 'title' => 'Smart Building Starter Pack', 'meta' => 'Jakarta • 2023'],
-      ] as $p)
+      @foreach ($featuredProjects as $project)
         <div class="card-premium reveal" data-reveal>
           <div class="flex items-center justify-between gap-3">
             <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-              {{ $p['cat'] }}
+              {{ $project->category }}
             </span>
-            <p class="text-xs text-slate-500 dark:text-slate-400">{{ $p['meta'] }}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">{{ $project->location }} • {{ $project->year }}</p>
           </div>
           <div class="mt-4 h-36 rounded-2xl border border-dashed border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40"></div>
-          <p class="mt-4 text-sm font-semibold leading-6">{{ $p['title'] }}</p>
+          <p class="mt-4 text-sm font-semibold leading-6">{{ $project->title }}</p>
           <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-            Scope ringkas, lokasi, dan hasil kerja akan muncul di sini.
+            {{ Str::limit($project->summary, 100) }}
           </p>
         </div>
       @endforeach

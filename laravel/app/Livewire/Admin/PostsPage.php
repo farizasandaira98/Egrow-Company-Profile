@@ -32,7 +32,21 @@ class PostsPage extends Component
 
     public bool $showForm = false;
 
-    public Post $editing;
+    public ?int $editingId = null;
+    public string $title = '';
+    public string $slug = '';
+    public string $postCategory = 'Insight';
+    public string $publish_date = '';
+    public string $excerpt = '';
+    public string $content = '';
+    public ?string $thumbnail_url = null;
+    public string $author = 'Ergrow Team';
+    public ?string $meta_title = null;
+    public ?string $meta_description = null;
+    public ?string $canonical_url = null;
+    public string $postStatus = 'draft';
+    public ?string $scheduled_for = null;
+    public ?string $published_at = null;
 
     public string $tagsInput = '';
 
@@ -50,7 +64,7 @@ class PostsPage extends Component
 
     public function mount(): void
     {
-        $this->editing = $this->blankPost();
+        $this->resetForm();
         $this->loadSavedViews();
     }
 
@@ -63,15 +77,28 @@ class PostsPage extends Component
 
     public function startCreate(): void
     {
-        $this->editing = $this->blankPost();
-        $this->tagsInput = '';
+        $this->resetForm();
         $this->showForm = true;
         $this->lastAutosave = null;
     }
 
     public function edit(Post $post): void
     {
-        $this->editing = $post;
+        $this->editingId = $post->id;
+        $this->title = $post->title;
+        $this->slug = $post->slug;
+        $this->postCategory = $post->category;
+        $this->publish_date = $post->publish_date;
+        $this->excerpt = $post->excerpt;
+        $this->content = $post->content;
+        $this->thumbnail_url = $post->thumbnail_url;
+        $this->author = $post->author;
+        $this->meta_title = $post->meta_title;
+        $this->meta_description = $post->meta_description;
+        $this->canonical_url = $post->canonical_url;
+        $this->postStatus = $post->status;
+        $this->scheduled_for = $post->scheduled_for;
+        $this->published_at = $post->published_at;
         $this->tagsInput = implode(', ', $post->tags ?? []);
         $this->showForm = true;
         $this->lastAutosave = null;
@@ -81,22 +108,40 @@ class PostsPage extends Component
     {
         $data = $this->validate($this->rules());
 
-        $data['tags'] = $this->parseTags($this->tagsInput);
+        $tags = $this->parseTags($this->tagsInput);
 
         if (blank($data['slug'])) {
             $data['slug'] = Str::slug($data['title']);
         }
 
-        if ($data['status'] === 'published' && blank($data['published_at'])) {
-            $data['published_at'] = now();
+        if ($data['postStatus'] === 'published' && blank($this->published_at)) {
+            $this->published_at = now()->toDateTimeString();
         }
 
-        $this->editing->fill($data);
-        $this->editing->save();
+        $post = $this->editingId ? Post::find($this->editingId) : new Post();
+        
+        $post->fill([
+            'title' => $data['title'],
+            'slug' => $data['slug'],
+            'category' => $data['postCategory'],
+            'publish_date' => $data['publish_date'],
+            'excerpt' => $data['excerpt'],
+            'content' => $data['content'],
+            'tags' => $tags,
+            'thumbnail_url' => $data['thumbnail_url'],
+            'author' => $data['author'],
+            'meta_title' => $data['meta_title'],
+            'meta_description' => $data['meta_description'],
+            'canonical_url' => $data['canonical_url'],
+            'status' => $data['postStatus'],
+            'scheduled_for' => $data['scheduled_for'],
+            'published_at' => $this->published_at,
+        ]);
+        
+        $post->save();
 
         $this->showForm = false;
-        $this->editing = $this->blankPost();
-        $this->tagsInput = '';
+        $this->resetForm();
     }
 
     public function delete(Post $post): void
@@ -169,24 +214,24 @@ class PostsPage extends Component
         PostAutosave::updateOrCreate(
             [
                 'user_id' => $userId,
-                'post_id' => $this->editing->id,
+                'post_id' => $this->editingId,
             ],
             [
                 'payload' => [
-                    'title' => $this->editing->title,
-                    'slug' => $this->editing->slug,
-                    'category' => $this->editing->category,
-                    'publish_date' => $this->editing->publish_date,
-                    'excerpt' => $this->editing->excerpt,
-                    'content' => $this->editing->content,
+                    'title' => $this->title,
+                    'slug' => $this->slug,
+                    'category' => $this->postCategory,
+                    'publish_date' => $this->publish_date,
+                    'excerpt' => $this->excerpt,
+                    'content' => $this->content,
                     'tags' => $this->parseTags($this->tagsInput),
-                    'thumbnail_url' => $this->editing->thumbnail_url,
-                    'author' => $this->editing->author,
-                    'meta_title' => $this->editing->meta_title,
-                    'meta_description' => $this->editing->meta_description,
-                    'canonical_url' => $this->editing->canonical_url,
-                    'status' => $this->editing->status,
-                    'scheduled_for' => $this->editing->scheduled_for,
+                    'thumbnail_url' => $this->thumbnail_url,
+                    'author' => $this->author,
+                    'meta_title' => $this->meta_title,
+                    'meta_description' => $this->meta_description,
+                    'canonical_url' => $this->canonical_url,
+                    'status' => $this->postStatus,
+                    'scheduled_for' => $this->scheduled_for,
                 ],
                 'saved_at' => now(),
             ]
@@ -222,25 +267,44 @@ class PostsPage extends Component
     protected function rules(): array
     {
         return [
-            'editing.title' => ['required', 'string', 'max:255'],
-            'editing.slug' => [
+            'title' => ['required', 'string', 'max:255'],
+            'slug' => [
                 'nullable',
                 'string',
-                Rule::unique('posts', 'slug')->ignore($this->editing->id),
+                Rule::unique('posts', 'slug')->ignore($this->editingId),
             ],
-            'editing.category' => ['required', 'string', 'max:100'],
-            'editing.publish_date' => ['required', 'date'],
-            'editing.excerpt' => ['required', 'string'],
-            'editing.content' => ['required', 'string'],
-            'editing.thumbnail_url' => ['nullable', 'string', 'max:255'],
-            'editing.author' => ['required', 'string', 'max:255'],
-            'editing.meta_title' => ['nullable', 'string', 'max:255'],
-            'editing.meta_description' => ['nullable', 'string'],
-            'editing.canonical_url' => ['nullable', 'string', 'max:255'],
-            'editing.status' => ['required', Rule::in(['draft', 'scheduled', 'published'])],
-            'editing.scheduled_for' => ['nullable', 'date'],
-            'editing.published_at' => ['nullable', 'date'],
+            'postCategory' => ['required', 'string', 'max:100'],
+            'publish_date' => ['required', 'date'],
+            'excerpt' => ['required', 'string'],
+            'content' => ['required', 'string'],
+            'thumbnail_url' => ['nullable', 'string', 'max:255'],
+            'author' => ['required', 'string', 'max:255'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string'],
+            'canonical_url' => ['nullable', 'string', 'max:255'],
+            'postStatus' => ['required', Rule::in(['draft', 'scheduled', 'published'])],
+            'scheduled_for' => ['nullable', 'date'],
         ];
+    }
+
+    protected function resetForm(): void
+    {
+        $this->editingId = null;
+        $this->title = '';
+        $this->slug = '';
+        $this->postCategory = 'Insight';
+        $this->publish_date = now()->toDateString();
+        $this->excerpt = '';
+        $this->content = '';
+        $this->thumbnail_url = null;
+        $this->author = 'Ergrow Team';
+        $this->meta_title = null;
+        $this->meta_description = null;
+        $this->canonical_url = null;
+        $this->postStatus = 'draft';
+        $this->scheduled_for = null;
+        $this->published_at = null;
+        $this->tagsInput = '';
     }
 
     protected function blankPost(): Post

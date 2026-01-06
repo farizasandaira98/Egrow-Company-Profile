@@ -18,22 +18,46 @@
         Kolaborasi yang rapi menghasilkan operasional yang stabil.
       </h1>
       <p class="mt-4 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-400 reveal" data-reveal>
-        Data di halaman ini akan diambil dari tabel <span class="font-mono">organizations</span> dengan kategori Client/Partner dan urutan tampil.
+        Klien dan mitra yang bekerja sama dengan kami dalam berbagai proyek MEP, IoT, dan engineering.
       </p>
     </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 pb-16">
-    <div class="grid gap-4 md:grid-cols-3">
-      @foreach (range(1, 9) as $i)
-        <div class="card-premium reveal" data-reveal>
-          <div class="h-16 rounded-2xl border border-dashed border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40"></div>
-          <p class="mt-4 text-sm font-semibold">Nama Organisasi #{{ $i }}</p>
-          <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
-            Client/Partner • Website. Logo akan tampil di atas.
-          </p>
+    @if($clients->isNotEmpty())
+      <div class="mb-12">
+        <h2 class="text-2xl font-semibold tracking-tight reveal" data-reveal>Klien</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-4">
+          @foreach ($clients as $client)
+            <div class="card-premium reveal" data-reveal>
+              <div class="flex h-20 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p class="text-center text-sm font-semibold">{{ $client->name }}</p>
+              </div>
+              @if($client->website_url)
+                <a href="{{ $client->website_url }}" target="_blank" rel="noopener" class="mt-3 block text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300">{{ parse_url($client->website_url, PHP_URL_HOST) }}</a>
+              @endif
+            </div>
+          @endforeach
         </div>
-      @endforeach
-    </div>
+      </div>
+    @endif
+
+    @if($partners->isNotEmpty())
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight reveal" data-reveal>Mitra</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-4">
+          @foreach ($partners as $partner)
+            <div class="card-premium reveal" data-reveal>
+              <div class="flex h-20 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p class="text-center text-sm font-semibold">{{ $partner->name }}</p>
+              </div>
+              @if($partner->website_url)
+                <a href="{{ $partner->website_url }}" target="_blank" rel="noopener" class="mt-3 block text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300">{{ parse_url($partner->website_url, PHP_URL_HOST) }}</a>
+              @endif
+            </div>
+          @endforeach
+        </div>
+      </div>
+    @endif
   </section>
 </x-site-layout>

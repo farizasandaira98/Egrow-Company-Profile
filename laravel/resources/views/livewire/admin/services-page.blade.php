@@ -95,7 +95,6 @@
           type="button"
           class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
           wire:click="bulkDraft"
-          @disabled="empty($selected)"
         >
           Bulk Draft
         </button>
@@ -103,7 +102,6 @@
           type="button"
           class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
           wire:click="bulkPublish"
-          @disabled="empty($selected)"
         >
           Bulk Publish
         </button>
@@ -111,7 +109,6 @@
           type="button"
           class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600 shadow-sm transition hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200"
           wire:click="bulkDelete"
-          @disabled="empty($selected)"
         >
           Bulk Delete
         </button>
