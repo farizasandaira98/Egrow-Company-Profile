@@ -51,12 +51,6 @@
           >
             Theme
           </button>
-          <a
-            href="/admin"
-            class="hidden rounded-xl bg-slate-900 px-3 py-2 text-sm font-semibold text-white shadow-sm transition duration-300 ease-out-premium hover:opacity-95 dark:bg-white dark:text-slate-900 sm:inline-flex"
-          >
-            Admin
-          </a>
         </div>
       </div>
     </header>
